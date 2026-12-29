@@ -60,7 +60,7 @@ jobs:
           out=Path("_site")
           out.mkdir()
           for name,wanted in files.items():
-              assert re.fullmatch(r"(?:index\.html|style\.css|sitemap\.xml|privacy/index\.html|watches/(?:guide\.css|(?:[a-z0-9-]+/)?index\.html)|(?:core|media|scene|type)/(?:(?:thumbs|cuts)/)?[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:js|bin|json|woff2|webp|svg|png|jpg|gz|txt))",name)
+              assert re.fullmatch(r"(?:index\.html|style\.css|sitemap\.xml|privacy/index\.html|watches/(?:guide\.css|sitemap\.txt|(?:[a-z0-9-]+/)?index\.html)|(?:core|media|scene|type)/(?:(?:thumbs|cuts)/)?[a-zA-Z0-9][a-zA-Z0-9._-]*\.(?:js|bin|json|woff2|webp|svg|png|jpg|gz|txt))",name)
               path=root/name
               assert path.is_file() and not path.is_symlink() and path.resolve()==path
               data=path.read_bytes()
